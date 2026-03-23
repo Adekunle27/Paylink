@@ -1,0 +1,11 @@
+# Node
+node_modules/
+.env
+.env.example
+
+# Python
+venv/
+__pycache__/
+
+# Next.js
+.next/
