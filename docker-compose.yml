@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=development
+      - FRAUD_SERVICE_URL=http://fraud:8001
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      - fraud
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  fraud:
+    build: ./fraud-service
+    ports:
+      - "8001:8001"
+    environment:
+      - ENV=development
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
